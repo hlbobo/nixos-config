@@ -278,7 +278,7 @@
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
       kdePackages.kate
-    #  thunderbird
+      thunderbird
     ];
   };
 
@@ -341,10 +341,7 @@
      openrgb
      libreoffice
      obsidian
-    
-     dsearch
-
-     #inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default 
+     
      (pkgs.symlinkJoin {
        name = "zen-browser-wrapped";
        paths = [ inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default ];
@@ -358,7 +355,6 @@
      kdePackages.kdenlive
      qbittorrent
      tailscale
-     # librewolf
      vscodium
      git
      gh
@@ -398,6 +394,7 @@
      python314
      python314Packages.pip
      gcc
+     javaPackages.compiler.temurin-bin.jdk-25
   ];
 
   environment.sessionVariables.LIBVA_DRIVER_NAME = "nvidia";
