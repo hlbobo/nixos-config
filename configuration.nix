@@ -415,6 +415,8 @@
      gcc
      javaPackages.compiler.temurin-bin.jdk-25
      brotli
+     fish
+     htop
   ];
 
   environment.sessionVariables.LIBVA_DRIVER_NAME = "nvidia";
