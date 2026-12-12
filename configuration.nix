@@ -191,7 +191,7 @@
           nixconfig = "sudo nano /etc/nixos/configuration.nix";
           nixflake = "sudo nano /etc/nixos/flake.nix";
           niriconfig = "sudo nano ~/.config/niri/config.kdl";
-          # niribinds = "sudo nano ~/.config/niri/dms/binds.kdl";
+	  cleat = "clear";
         };
       };
 
@@ -302,10 +302,9 @@
   programs.nix-ld.enable = true;
   
   # Install Steam
-  nixpkgs.overlays = [ inputs.millennium.overlays.default ];
   programs.steam = {
     enable = true;
-    package = pkgs.millennium-steam;
+    package = pkgs.steamWithMillennium;
   };
   programs.steam.gamescopeSession.enable = true;
   programs.gamemode.enable = true;
@@ -318,6 +317,12 @@
   
   # install KDE Connect
   programs.kdeconnect.enable = true;
+
+  # appimage support
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -360,7 +365,7 @@
      gh
      alacritty
      fuzzel
-     nvtopPackages.full
+     nvtop
      lact
      xwayland-satellite
      yad
@@ -368,10 +373,24 @@
      wl-clipboard
      waydroid-helper
      itch
-     jetbrains.idea
-     jetbrains.clion
+     intellij-idea
+     #jetbrains.clion
+     # CLion from the JetBrains tarball (nixpkgs' clion is marked insecure), run inside an FHS env
+     (pkgs.buildFHSEnv {
+       name = "clion";
+       targetPkgs = pkgs: with pkgs; [
+         libx11 libxext libxrender libxtst libxi libxrandr libxcursor
+         libxinerama libxxf86vm libxfixes libxcomposite libxdamage libxcb
+         libxkbcommon fontconfig freetype zlib libGL alsa-lib
+         glib gtk3 cairo pango atk gdk-pixbuf nss nspr libdrm
+         icu openssl krb5 lttng-ust
+         gcc cmake gdb gnumake
+       ];
+       runScript = "/home/bobo/Documents/clion-2026.3.0.3/bin/clion";
+     })
      valgrind
-     
+
+     webkitgtk_6_0     
      adw-gtk3
      kdePackages.qt6ct
 
@@ -395,6 +414,7 @@
      python314Packages.pip
      gcc
      javaPackages.compiler.temurin-bin.jdk-25
+     brotli
   ];
 
   environment.sessionVariables.LIBVA_DRIVER_NAME = "nvidia";
